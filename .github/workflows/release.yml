@@ -78,33 +78,44 @@ jobs:
     strategy:
       matrix:
         include:
-          - build: linux
-            os: ubuntu-22.04
-            rust: nightly
-            target: x86_64-unknown-linux-musl
-            strip: x86_64-linux-musl-strip
-          - build: linux
-            os: ubuntu-22.04
-            rust: nightly
-            target: arm-unknown-linux-gnueabihf
-            strip: arm-linux-gnueabihf-strip
-          - build: linux
-            os: ubuntu-22.04
-            rust: nightly
-            target: aarch64-unknown-linux-gnu
-            strip: aarch64-linux-gnu-strip
-          - build: macos
-            os: macos-latest
-            rust: nightly
-            target: x86_64-apple-darwin
-          - build: macos
-            os: macos-latest
-            rust: nightly
-            target: aarch64-apple-darwin
+          #- build: linux
+          #  os: ubuntu-22.04
+          #  rust: nightly
+          #  target: x86_64-unknown-linux-musl
+          #  strip: x86_64-linux-musl-strip
+          #- build: linux
+          #  os: ubuntu-22.04
+          #  rust: nightly
+          #  target: arm-unknown-linux-gnueabihf
+          #  strip: arm-linux-gnueabihf-strip
+          #- build: linux
+          #  os: ubuntu-22.04
+          #  rust: nightly
+          #  target: aarch64-unknown-linux-gnu
+          #  strip: aarch64-linux-gnu-strip
+          #- build: macos
+          #  os: macos-latest
+          #  rust: nightly
+          #  target: x86_64-apple-darwin
+          #- build: macos
+          #  os: macos-latest
+          #  rust: nightly
+          #  target: aarch64-apple-darwin
           - build: win
-            os: windows-2019
+            os: windows-2022
             rust: nightly
             target: x86_64-pc-windows-msvc
+            version: 2022
+          - build: win
+            os: windows-2025
+            rust: nightly
+            target: x86_64-pc-windows-msvc
+            version: 2025
+          - build: win
+            os: windows-latest
+            rust: nightly
+            target: x86_64-pc-windows-msvc
+            version: latest
           #- build: win
           #  os: windows-2019
           #  rust: nightly-x86_64-gnu
@@ -188,7 +199,7 @@ jobs:
       - name: Build archive
         shell: bash
         run: |
-          staging="ripgrep_all-${{ env.RELEASE_VERSION }}-${{ matrix.target }}"
+          staging="ripgrep_all-${{ env.RELEASE_VERSION }}-${{ matrix.target }}-${{ matrix.version }}"
           mkdir -p "$staging"/doc
 
           cp {README.md,LICENSE.md} "$staging/"
